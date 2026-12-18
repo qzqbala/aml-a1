@@ -1,3 +1,6 @@
 date,run,task,hyperparameters,epochs,train_acc,val_acc,test_acc,time_s,notes
 2026-12-18T12:29:35,b1_mlp,B1,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 25, ""split"": ""track""}",25,0.9932,0.8850,,1347.1,
 2026-12-18T12:29:36,b1_mlp,B1,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 25, ""split"": ""track""}",25,0.9932,0.8850,,1348.4,
+2026-12-18T13:04:21,b1_mlp_final,B1,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 25, ""optimizer"": ""adam"", ""schedule"": ""cosine"", ""split"": ""track""}",25,0.9932,0.8850,0.8590,179.4,final B1 model
+2026-12-18T13:17:26,split_gap_random,split gap,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 10, ""split"": ""random""}",10,0.9789,0.9632,,91.6,shared tracks=887
+2026-12-18T13:18:26,split_gap_track,split gap,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 10, ""split"": ""track""}",10,0.9803,0.8739,,58.8,shared tracks=0
