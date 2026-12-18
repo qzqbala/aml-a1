@@ -1,0 +1,3 @@
+date,run,task,hyperparameters,epochs,train_acc,val_acc,test_acc,time_s,notes
+2026-12-18T12:29:35,b1_mlp,B1,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 25, ""split"": ""track""}",25,0.9932,0.8850,,1347.1,
+2026-12-18T12:29:36,b1_mlp,B1,"{""H"": 160, ""p_drop"": 0.3, ""reg"": 0.0001, ""lr"": 0.001, ""batch"": 128, ""epochs"": 25, ""split"": ""track""}",25,0.9932,0.8850,,1348.4,
