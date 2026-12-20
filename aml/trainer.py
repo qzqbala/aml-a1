@@ -32,9 +32,12 @@ def accuracy(model, X, y):
 
 
 def train(model, optimizer, X, y, Xval, yval, epochs, batch_size, seed,
-          scheduler=None, augment=None, verbose=True):
+          scheduler=None, augment=None, verbose=True, train_eval_n=None, log_every=0):
     """Mini-batch training. Returns history dict for plotting."""
     rng = np.random.default_rng(seed)
+    # accuracy on the full training set is slow for a CNN: use a fixed subset
+    ev = np.arange(len(X)) if train_eval_n is None else \
+        np.random.default_rng(seed + 1).choice(len(X), min(train_eval_n, len(X)), replace=False)
     hist = {"loss": [], "train_acc": [], "val_acc": [], "epoch_time": []}
     for epoch in range(epochs):
         if scheduler is not None:
@@ -48,9 +51,13 @@ def train(model, optimizer, X, y, Xval, yval, epochs, batch_size, seed,
             xb = X[idx] if augment is None else augment(X[idx], rng)
             losses.append(model.compute_loss_and_gradients(xb, y[idx]))
             optimizer.step()
+            step = i // batch_size + 1
+            if log_every and step % log_every == 0:
+                print(f"  step {step}  loss {np.mean(losses[-log_every:]):.4f}  "
+                      f"({time.time() - t0:.0f}s)", flush=True)
         hist["epoch_time"].append(time.time() - t0)
         hist["loss"].append(float(np.mean(losses)))
-        hist["train_acc"].append(accuracy(model, X, y))
+        hist["train_acc"].append(accuracy(model, X[ev], y[ev]))
         hist["val_acc"].append(accuracy(model, Xval, yval))
         if verbose:
             print(f"epoch {epoch + 1:3d}  loss {hist['loss'][-1]:.4f}  "

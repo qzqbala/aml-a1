@@ -79,7 +79,7 @@ class Dropout(Layer):
             self.mask = None
             return X
         if not (self.fixed_mask and self.mask is not None and self.mask.shape == X.shape):
-            self.mask = (self.rng.random(X.shape) >= self.p) / (1.0 - self.p)
+            self.mask = ((self.rng.random(X.shape) >= self.p) / (1.0 - self.p)).astype(X.dtype)
         return X * self.mask
 
     def backward(self, dY):
@@ -102,8 +102,8 @@ class BatchNorm1d(Layer):
             var = X.var(axis=0, keepdims=True)  # biased variance, as in the formula
             m = self.momentum
             N = X.shape[0]
-            self.running_mean = (1 - m) * self.running_mean + m * mu
-            self.running_var = (1 - m) * self.running_var + m * var * N / max(N - 1, 1)
+            self.running_mean = ((1 - m) * self.running_mean + m * mu).astype(X.dtype)
+            self.running_var = ((1 - m) * self.running_var + m * var * N / max(N - 1, 1)).astype(X.dtype)
         else:
             mu, var = self.running_mean, self.running_var
         self.inv_std = 1.0 / np.sqrt(var + self.eps)
