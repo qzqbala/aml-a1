@@ -21,6 +21,7 @@ import torch.nn.functional as F
 from aml import SEED
 from aml.data import load_gtsrb, track_split, to_float
 from aml.trainer import log_run
+from aml.torch_models import Net
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--change", default="baseline", help="what changed vs previous run")
@@ -74,25 +75,6 @@ def augment(x):
 
 
 # ---- model -------------------------------------------------------------------
-def block(cin, cout):
-    return nn.Sequential(
-        nn.Conv2d(cin, cout, 3, padding=1, bias=False), nn.BatchNorm2d(cout), nn.ReLU(inplace=True),
-        nn.Conv2d(cout, cout, 3, padding=1, bias=False), nn.BatchNorm2d(cout), nn.ReLU(inplace=True),
-        nn.MaxPool2d(2))
-
-
-class Net(nn.Module):
-    def __init__(self, w, p):
-        super().__init__()
-        self.features = nn.Sequential(block(3, w), block(w, 2 * w), block(2 * w, 4 * w))
-        self.head = nn.Sequential(nn.Flatten(), nn.Dropout(p), nn.Linear(4 * w * 16, 256),
-                                  nn.BatchNorm1d(256), nn.ReLU(inplace=True), nn.Dropout(p),
-                                  nn.Linear(256, 43))
-
-    def forward(self, x):
-        return self.head(self.features(x))
-
-
 model = Net(args.width, args.dropout).to(dev)
 weights = None
 if args.weighted:  # inverse class frequency, normalised to mean 1
