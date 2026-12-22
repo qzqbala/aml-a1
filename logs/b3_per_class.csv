@@ -1,44 +1,44 @@
 class,name,train_count,test_count,recall_plain,recall_weighted
 0,Speed limit 20,150,60,1.0000,1.0000
 1,Speed limit 30,1500,720,1.0000,1.0000
-2,Speed limit 50,1500,750,0.9960,0.9933
-3,Speed limit 60,960,450,0.9822,0.9911
-4,Speed limit 70,1320,660,0.9970,0.9939
-5,Speed limit 80,1260,630,0.9984,0.9984
+2,Speed limit 50,1500,750,0.9973,0.9960
+3,Speed limit 60,960,450,0.9867,0.9933
+4,Speed limit 70,1320,660,0.9970,0.9924
+5,Speed limit 80,1260,630,0.9984,0.9968
 6,End of speed limit 80,300,150,1.0000,0.9933
 7,Speed limit 100,960,450,0.9978,0.9978
-8,Speed limit 120,960,450,0.9933,0.9889
+8,Speed limit 120,960,450,0.9956,0.9956
 9,No passing,990,480,1.0000,1.0000
 10,No passing >3.5t,1350,660,1.0000,1.0000
-11,Right-of-way at intersection,900,420,1.0000,0.9881
-12,Priority road,1410,690,0.9696,0.9725
+11,Right-of-way at intersection,900,420,1.0000,0.9905
+12,Priority road,1410,690,0.9812,0.9580
 13,Yield,1440,720,0.9986,0.9972
 14,Stop,540,270,1.0000,1.0000
-15,No vehicles,420,210,1.0000,1.0000
+15,No vehicles,420,210,0.9952,0.9952
 16,Vehicles >3.5t prohibited,300,150,1.0000,1.0000
-17,No entry,750,360,1.0000,0.9917
-18,General caution,810,390,0.9641,0.9564
+17,No entry,750,360,1.0000,1.0000
+18,General caution,810,390,0.9641,0.9590
 19,Dangerous curve left,150,60,1.0000,1.0000
 20,Dangerous curve right,240,90,1.0000,1.0000
 21,Double curve,240,90,1.0000,1.0000
 22,Bumpy road,270,120,1.0000,1.0000
 23,Slippery road,360,150,1.0000,1.0000
-24,Road narrows on the right,180,90,0.9778,1.0000
-25,Road work,1020,480,1.0000,0.9750
+24,Road narrows on the right,180,90,1.0000,1.0000
+25,Road work,1020,480,0.9979,0.9771
 26,Traffic signals,420,180,1.0000,1.0000
-27,Pedestrians,180,60,0.9833,1.0000
+27,Pedestrians,180,60,1.0000,1.0000
 28,Children crossing,360,150,1.0000,1.0000
 29,Bicycles crossing,180,90,1.0000,1.0000
-30,Beware of ice/snow,300,150,0.9133,0.9467
-31,Wild animals crossing,540,270,1.0000,0.9889
+30,Beware of ice/snow,300,150,0.8733,0.9800
+31,Wild animals crossing,540,270,0.9926,0.9926
 32,End of all limits,180,60,1.0000,1.0000
 33,Turn right ahead,480,210,1.0000,1.0000
 34,Turn left ahead,300,120,1.0000,1.0000
 35,Ahead only,810,390,1.0000,1.0000
 36,Go straight or right,270,120,1.0000,1.0000
 37,Go straight or left,150,60,1.0000,1.0000
-38,Keep right,1380,690,0.9841,0.9594
-39,Keep left,210,90,0.9889,0.9889
-40,Roundabout mandatory,240,90,1.0000,0.9889
+38,Keep right,1380,690,0.9928,0.9681
+39,Keep left,210,90,0.9778,0.9889
+40,Roundabout mandatory,240,90,1.0000,0.9778
 41,End of no passing,180,60,1.0000,1.0000
 42,End of no passing >3.5t,180,90,1.0000,1.0000

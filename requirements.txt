@@ -5,3 +5,6 @@ Pillow
 torch
 torchvision
 jupyter
+pandas
+ipykernel
+pypdf
